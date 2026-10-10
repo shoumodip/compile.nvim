@@ -113,9 +113,15 @@ function M.start(cmd)
         end
     end
 
+    do
+        local p = patterns[vim.api.nvim_buf_get_option(0, "filetype")]
+        if p then
+            pattern = p
+        end
+    end
+
     local number_before = vim.api.nvim_win_get_option(0, "number")
     local relativenumber_before = vim.api.nvim_win_get_option(0, "relativenumber")
-    local start = vim.uv.hrtime()
 
     vim.cmd("wall")
     if not previous then
@@ -387,11 +393,15 @@ do
         },
 
         patterns = {
-            Default = [[\(\f\+\):\(\d\+\):\(\d\+\)]]
+            default = [[\(\f\+\):\(\d\+\):\(\d\+\)]],
+            jai     = [[\(\f\+\):\(\d\+\),\(\d\+\)]],
+            odin    = [[\(\f\+\)(\(\d\+\):\(\d\+\))]],
+            python  = [[File "\(\f\+\)", line \(\d\+\)]],
+            msvc    = [[\(\f\+\)(\(\d\+\))]],
         }
     }
 
-    pattern = patterns.Default
+    pattern = patterns.default
 end
 
 return M
