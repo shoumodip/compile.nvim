@@ -45,7 +45,6 @@ local function apply_highlights()
     vim.api.nvim_buf_call(M.buffer, function ()
         vim.cmd(string.format([[
             syntax clear
-            syntax match String '\%%1l`.*`$'
             syntax match Underlined /%s/
         ]], escape(pattern[1])))
     end)
@@ -164,20 +163,6 @@ function M.start(cmd)
             for _, it in ipairs(vim.api.nvim_buf_get_extmarks(M.buffer, ns, 0, -1, {})) do
                 vim.api.nvim_buf_del_extmark(M.buffer, ns, it[1])
             end
-
-            local row   = ev.data.pos
-            local lines = vim.api.nvim_buf_get_lines(M.buffer, ev.data.pos - 2, ev.data.pos, false)
-            if lines[2] == "" then
-                row = row - 1
-            end
-
-            vim.api.nvim_buf_call(M.buffer, function ()
-                vim.cmd(string.format([[
-                    syntax match DiagnosticOk    '\%%%dl\<finished\>'
-                    syntax match DiagnosticError '\%%%dl\<exited abnormally\>'
-                    syntax match DiagnosticError '\%%%dl\<code \d\+'hs=s+5
-                ]], row, row, row))
-            end)
         end
     })
 
@@ -393,11 +378,13 @@ do
         },
 
         patterns = {
-            default = [[\(\f\+\):\(\d\+\):\(\d\+\)]],
-            jai     = [[\(\f\+\):\(\d\+\),\(\d\+\)]],
-            odin    = [[\(\f\+\)(\(\d\+\):\(\d\+\))]],
-            python  = [[File "\(\f\+\)", line \(\d\+\)]],
-            msvc    = [[\(\f\+\)(\(\d\+\))]],
+            default    = [[\(\f\+\):\(\d\+\):\(\d\+\)]],
+            jai        = [[\(\f\+\):\(\d\+\),\(\d\+\)]],
+            odin       = [[\(\f\+\)(\(\d\+\):\(\d\+\))]],
+            python     = [[File "\(\f\+\)", line \(\d\+\)]],
+            javascript = [[file://\(\f\+\):\(\d\+\)]],
+            typescript = [[file://\(\f\+\):\(\d\+\)]],
+            msvc       = [[\(\f\+\)(\(\d\+\))]],
         }
     }
 

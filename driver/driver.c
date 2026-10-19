@@ -33,7 +33,7 @@ int main(int argc, const char **argv) {
     assert(argc == 2);
     const char *cmd = argv[1];
 
-    fprintf(stderr, "Executing `%s`\n\n", cmd);
+    fprintf(stderr, "Executing `\x1b[36m%s\x1b[0m`\n\n", cmd);
     double start = now();
     int    code = system(cmd);
     double duration = now() - start;
@@ -48,11 +48,11 @@ int main(int argc, const char **argv) {
 
     fprintf(stderr, "\nCompilation ");
     if (code == -1) {
-        fprintf(stderr, "exited abnormally");
+        fprintf(stderr, "\x1b[31mexited abnormally\x1b[0m");
     } else if (code) {
-        fprintf(stderr, "exited abnormally with code %d", code);
+        fprintf(stderr, "\x1b[31mexited abnormally\x1b[0m with code \x1b[31m%d\x1b[0m", code);
     } else {
-        fprintf(stderr, "finished");
+        fprintf(stderr, "\x1b[32mfinished\x1b[0m");
     }
     fprintf(stderr, " in");
 
