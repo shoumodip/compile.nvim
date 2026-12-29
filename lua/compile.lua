@@ -143,7 +143,6 @@ function M.start(cmd)
         end
     })
 
-    vim.api.nvim_win_set_option(0, "cursorline", true)
     vim.api.nvim_win_set_option(0, "number", number_before)
     vim.api.nvim_win_set_option(0, "relativenumber", relativenumber_before)
     if previous then
